@@ -130,7 +130,8 @@ footer {
     #ilanlar {
         grid-template-columns: 1fr;
     }
-:root {
+ }
+    :root {
     --ton: 45;
     --ana: hsl(var(--ton) 60% 35%);
     --arka-plan: #f5f5f5;
@@ -261,3 +262,4 @@ footer {
     #ilanlar {
         grid-template-columns: 1fr;
     }
+   }
