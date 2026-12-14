@@ -69,14 +69,35 @@
     "sonBasvuru": "2027-01-05",
     "aciklama": "Veri hatlarının kurulması ve raporlama altyapısının bakımı."
   },
-  {
-    "id": 8,
-    "pozisyon": "Ağ ve Sistem Stajyeri",
-    "firma": "Fener Ağ Hizmetleri",
-    "alan": "sistem",
-    "tur": "staj",
-    "sehir": "Bursa",
-    "sonBasvuru": "2027-01-25",
-    "aciklama": "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
-  }
+      {
+        "id": 8,
+        "pozisyon": "Ağ ve Sistem Stajyeri",
+        "firma": "Fener Ağ Hizmetleri",
+        "alan": "sistem",
+        "tur": "staj",
+        "sehir": "Bursa",
+        "sonBasvuru": "2027-01-25",
+        "aciklama": "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+    },
+    {
+        "id": 9,
+        "pozisyon": "Yazılım Geliştirme Stajyeri",
+        "firma": "Nova Teknoloji",
+        "alan": "arka-uc",
+        "tur": "staj",
+        "sehir": "Sakarya",
+        "sonBasvuru": "2027-02-20",
+        "aciklama": "Web uygulamalarının geliştirilmesi ve API çalışmalarına destek verilmesi."
+    },
+    {
+        "id": 10,
+        "pozisyon": "Veri Analisti",
+        "firma": "Mavi Veri Çözümleri",
+        "alan": "veri",
+        "tur": "is",
+        "sehir": "İstanbul",
+        "sonBasvuru": "2027-02-25",
+        "aciklama": "Veri analizi, raporlama ve veri görselleştirme çalışmalarının yürütülmesi."
+    }
 ]
+

@@ -1,12 +1,16 @@
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
+import { ilanlariGetir } from "./veri.js";
 const ADRES = "ilanlar.json";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = JSON.parse(
+    localStorage.getItem("basvuracaklarim") || "[]"
+);
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,8 +37,19 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
-  return li;
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.dataset.id = ilan.id;
+
+  dugme.textContent = basvuracaklarim.includes(ilan.id)
+     ? "Listemden çıkar"
+     : "Listeme ekle";
+
+li.append(baslik, firma, bilgi, aciklama, dugme);
+
+return li;
+
 }
 
 // Verilen listeyi #ilanlar içine çizer ve durumu günceller.
@@ -44,20 +59,72 @@ function ciz(liste) {
   else durum("veri", `${liste.length} ilan`);
 }
 
-async function baslat() {
-  durum("yukleniyor", "İlanlar yükleniyor…");
-  try {
-    const yanit = await fetch(ADRES);
+function filtrele() {
+    const secilenAlan = $("#alan").value;
+    const arananKelime = $("#arama").value.toLocaleLowerCase("tr-TR");
 
-    // TAMAMLAYIN 1: Yanıt başarılı değilse (örneğin 404) bir hata fırlatın.
-    // Hata mesajında yanıtın durum kodu yazsın.
+    const sonuc = ilanlar.filter(ilan => {
+        const alanUygun =
+            secilenAlan === "" || ilan.alan === secilenAlan;
 
-    ilanlar = ; // TAMAMLAYIN 2: Yanıtın gövdesini JSON olarak okuyun.
+        const metin = (ilan.pozisyon + " " + ilan.firma)
+            .toLocaleLowerCase("tr-TR");
 
-    ciz(ilanlar);
-  } catch (hata) {
-    durum("hata", "İlanlar yüklenemedi: " + hata.message);
-  }
+        const aramaUygun = metin.includes(arananKelime);
+
+        return alanUygun && aramaUygun;
+    });
+
+    ciz(sonuc);
 }
 
+$("#alan").addEventListener("change", filtrele);
+$("#arama").addEventListener("input", filtrele);
+
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent =
+        `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+async function baslat() {
+    durum("yukleniyor", "İlanlar yükleniyor...");
+
+    try {
+        ilanlar = await ilanlariGetir(ADRES);
+        filtrele();
+
+    } catch (hata) {
+        durum("hata", "İlanlar yüklenemedi: " + hata.message);
+    }
+}
+
+
+// Başvuracaklarım listesi için olay dinleyicisi
+$("#ilanlar").addEventListener("click", function(event) {
+
+    const dugme = event.target.closest(".basvur");
+
+    if (!dugme) return;
+
+    const id = Number(dugme.dataset.id);
+
+    if (basvuracaklarim.includes(id)) {
+        basvuracaklarim = basvuracaklarim.filter(x => x !== id);
+    } else {
+        basvuracaklarim.push(id);
+    }
+
+    localStorage.setItem(
+        "basvuracaklarim",
+        JSON.stringify(basvuracaklarim)
+    );
+
+    sayaciGuncelle();
+    filtrele();
+});
+
+
+// Sayacı güncelle ve ilanları yükle
+sayaciGuncelle();
 baslat();
+ 
